@@ -1,6 +1,6 @@
-# rf3d — 3D random field simulation (Python)
+# rf3d — 2D and 3D random field simulation (Python)
 
-Simulates stationary Gaussian and lognormal random fields on regular 3D grids,
+Simulates stationary Gaussian and lognormal random fields on regular 2D and 3D grids,
 for example spatially variable soil properties in probabilistic geotechnical
 analysis.
 
@@ -13,6 +13,9 @@ analysis.
 | `simulate_acf_models.py` | Command-line tool to simulate fields for any of the 10 autocorrelation models, plus a verification of every model |
 | `conditional_simulation.py` | Conditional simulation from borehole data: command-line tool, synthetic-site demo and verification |
 | `benchmark_efficiency.py` | Timing and memory benchmark. It writes `results/efficiency_report.md` |
+| `rf2d.py` | 2D random fields (x–z cross-sections), unconditional and conditional on boreholes, plus a command-line tool |
+| `verify_2d.py` | Verification, timing and demo for the 2D generator |
+| `data/example_boreholes_2d.csv` | **Synthetic** 2D borehole data (3 boreholes) written by `verify_2d.py`. It is not real site data |
 | `data/example_boreholes.csv` | **Synthetic** borehole data (5 boreholes) sampled from a simulated field by the demo. It is not real site data |
 | `results/verification_report.txt` | Report from the last run |
 | `results/*.png` | Covariance reproduction, the variance function of local averages, and an example field |
@@ -35,6 +38,50 @@ su = rf.sample(rng=42)            # ndarray (64, 64, 32)
 ce = rf3d.CirculantEmbedding(rf3d.Matern(1.0, 2.0, nu=1.5), (64, 64, 32), 0.5)
 g = ce.samples(100, rng=0)        # (100, 64, 64, 32)
 ```
+
+## 2D random fields ([rf2d.py](rf2d.py))
+
+Use this for vertical cross-sections (slopes, embankments, foundations) in x–z.
+
+* A 2D grid (nx, nz) is generated as the 3D grid (nx, 1, nz) by the same verified circulant-embedding engine, with every covariance evaluated at hy = 0.
+* All 10 autocorrelation models are available, as is conditioning on boreholes.
+* Any model that is valid in 3D is also valid in 2D.
+
+```python
+import rf2d
+rf = rf2d.RandomField2D("snx", theta=(20.0, 2.0), shape=(200, 40),
+                        spacing=(0.5, 0.25), mean=20, std=6, marginal="lognormal")
+su = rf.sample(rng=1)                          # ndarray (nx, nz)
+
+_, xz, val = rf2d.read_boreholes_2d_csv("data/example_boreholes_2d.csv")
+crf = rf.condition(xz, val)                    # coords (x, z); z = elevation
+su_c = crf.sample(rng=2)
+m, s = crf.conditional_mean(), crf.conditional_std()
+```
+
+To run from the command line (CSV header `borehole,x,z,value`; leave out `--boreholes` for an unconditional field):
+
+```powershell
+python rf2d.py --model snx --theta 12 1.5 --shape 241 61 --spacing 0.25 0.25 --mean 20 --std 6 --marginal lognormal --n 5 --seed 1 --boreholes data/example_boreholes_2d.csv --png --out results/fields/section
+```
+
+**Verification: 50/50 checks passed** (`python verify_2d.py`, 80 s; report in `results/verification_2d_report.txt`).
+
+| ID | Check | Result |
+|---|---|---|
+| D1 | Covariance reproduced by the embedding, 10 models | exact, error ≤ 3e-16 |
+| D2 | Ensemble covariance against theory along x, z and the diagonal (3 000 realisations × 10 models, 67 lags each) | max \|z\| 1.5–2.8, variance within 0.5 % |
+| D3 | Circulant embedding against Cholesky on the full 168 × 168 covariance matrix, 10 models | max \|z\| ≤ 4.5 (threshold 5) |
+| D4 | Variance function of local averages, separable 2D Markov field: γ = g(Tx)·g(Tz) | matches exact discrete theory (\|z\| ≤ 1.5); within 0.6 % of the closed form at T = θ–2θ |
+| D5 | Lognormal marginal (mean 20, COV 0.3) | mean 20.04, standard deviation 6.02, skewness 0.90 (target 0.93), KS p = 0.70 |
+| D6 | Conditioning: data honoured (4e-14); FFT kriging = dense kriging (1e-15); conditional variance 1 − ρ² for a single datum (all models) and 1 − ρx(d)² next to a full-depth borehole (separable models); ensemble variance against distance | all pass, max \|z\| 2.1 |
+
+**Speed** (single thread): 256×64 takes 2.5 ms, 1024×256 takes 32 ms, and 2048×512 (1M nodes) takes 0.14 s per realisation. Time grows as ≈ N^1.04.
+
+**Synthetic cross-section demo** (60 × 15 m, θh = 12 m, θv = 1.5 m, 3 boreholes): the error of the conditional mean is 5.35 kPa, against 6.39 kPa for the prior mean. The true field falls inside the simulated 90 % band at 90.3 % of nodes.
+
+![2D models](results/2d_realisations.png)
+![2D conditional demo](results/2d_conditional_demo.png)
 
 ## Autocorrelation models
 

@@ -1,0 +1,86 @@
+rf2d verification
+
+D1/D2  Exactness and ensemble covariance, grid (64, 32), spacing (0.5, 0.25), 3000 realisations per model
+  [PASS] D1 snx: embedding (126, 63), max|C_CE - C| = 3.3e-16
+  [PASS] D2 snx: 67 lags, max|z| = 2.66, rms z = 1.34, var = 0.9979
+  [PASS] D1 csx: embedding (126, 63), max|C_CE - C| = 2.2e-16
+  [PASS] D2 csx: 67 lags, max|z| = 2.25, rms z = 1.20, var = 0.9989
+  [PASS] D1 smk: embedding (126, 63), max|C_CE - C| = 2.2e-16
+  [PASS] D2 smk: 67 lags, max|z| = 1.78, rms z = 0.90, var = 1.0017
+  [PASS] D1 sqx: embedding (126, 63), max|C_CE - C| = 3.3e-16
+  [PASS] D2 sqx: 67 lags, max|z| = 1.96, rms z = 0.67, var = 1.0003
+  [PASS] D1 bin: embedding (126, 63), max|C_CE - C| = 2.2e-16
+  [PASS] D2 bin: 67 lags, max|z| = 1.72, rms z = 0.66, var = 1.0004
+  [PASS] D1 exponential: embedding (126, 63), max|C_CE - C| = 3.3e-16
+  [PASS] D2 exponential: 67 lags, max|z| = 1.97, rms z = 0.78, var = 1.0011
+  [PASS] D1 gaussian: embedding (126, 63), max|C_CE - C| = 3.3e-16
+  [PASS] D2 gaussian: 67 lags, max|z| = 2.75, rms z = 1.18, var = 1.0031
+  [PASS] D1 matern: embedding (126, 63), max|C_CE - C| = 2.2e-16
+  [PASS] D2 matern: 67 lags, max|z| = 1.47, rms z = 0.75, var = 0.9990
+  [PASS] D1 spherical: embedding (126, 63), max|C_CE - C| = 3.3e-16
+  [PASS] D2 spherical: 67 lags, max|z| = 2.68, rms z = 1.23, var = 0.9959
+  [PASS] D1 cauchy: embedding (126, 63), max|C_CE - C| = 1.1e-16
+  [PASS] D2 cauchy: 67 lags, max|z| = 2.59, rms z = 1.06, var = 0.9974
+
+D3  Circulant embedding vs Cholesky, full covariance matrix, grid (14, 12), 10000 realisations per method
+  [PASS] D3 snx: 28224 entries; max|z| CE 3.96, Cholesky 3.35, CE-vs-Cholesky 3.96
+  [PASS] D3 csx: 28224 entries; max|z| CE 4.12, Cholesky 3.55, CE-vs-Cholesky 3.37
+  [PASS] D3 smk: 28224 entries; max|z| CE 4.05, Cholesky 3.65, CE-vs-Cholesky 3.65
+  [PASS] D3 sqx: 28224 entries; max|z| CE 3.46, Cholesky 2.95, CE-vs-Cholesky 3.40
+  [PASS] D3 bin: 28224 entries; max|z| CE 3.70, Cholesky 4.09, CE-vs-Cholesky 4.46
+  [PASS] D3 exponential: 28224 entries; max|z| CE 3.85, Cholesky 4.24, CE-vs-Cholesky 4.35
+  [PASS] D3 gaussian: 28224 entries; max|z| CE 3.64, Cholesky 3.93, CE-vs-Cholesky 3.32
+  [PASS] D3 matern: 28224 entries; max|z| CE 3.13, Cholesky 3.72, CE-vs-Cholesky 3.39
+  [PASS] D3 spherical: 28224 entries; max|z| CE 3.92, Cholesky 3.83, CE-vs-Cholesky 3.43
+  [PASS] D3 cauchy: 28224 entries; max|z| CE 3.67, Cholesky 4.23, CE-vs-Cholesky 3.72
+
+D4  Variance function of local averages, separable 2D Markov, theta = 1, dx = dz = theta/16, 1000 realisations
+    T/theta= 0.0625  sim=1.00001+-0.00136  discrete=1.00000  closed form=0.92084  z=+0.01  rel=+8.60% (tol 9.26%)
+    T/theta= 0.1250  sim=0.88584+-0.00135  discrete=0.88595  closed form=0.84939  z=-0.08  rel=+4.29% (tol 5.02%)
+    T/theta= 0.2500  sim=0.74226+-0.00131  discrete=0.74226  closed form=0.72632  z=-0.00  rel=+2.19% (tol 3.01%)
+    T/theta= 0.5000  sim=0.54758+-0.00123  discrete=0.54761  closed form=0.54134  z=-0.02  rel=+1.15% (tol 2.18%)
+    T/theta= 1.0000  sim=0.32395+-0.00106  discrete=0.32437  closed form=0.32225  z=-0.39  rel=+0.53% (tol 2.14%)
+    T/theta= 2.0000  sim=0.14307+-0.00085  discrete=0.14296  closed form=0.14235  z=+0.14  rel=+0.51% (tol 3.10%)
+    T/theta= 4.0000  sim=0.04850+-0.00055  discrete=0.04802  closed form=0.04786  z=+0.87  rel=+1.35% (tol 5.55%)
+    T/theta= 8.0000  sim=0.01410+-0.00031  discrete=0.01377  closed form=0.01373  z=+1.04  rel=+2.65% (tol 10.50%)
+    T/theta=16.0000  sim=0.00394+-0.00017  discrete=0.00368  closed form=0.00367  z=+1.50  rel=+7.42% (tol 21.69%)
+  [PASS] D4 vs exact discrete theory: all |z| < 4.5
+  [PASS] D4 vs closed-form variance function: within 4.5 SE + quadrature error at every T
+
+D5  Lognormal marginal (4000 independent realisations)
+  [PASS] D5 lognormal mean: 20.038 (target 20), z = +0.40
+  [PASS] D5 lognormal std: 6.017 (target 6), +0.28%
+  [PASS] D5 lognormal skewness: 0.904 (target 0.927)
+  [PASS] D5 KS test on ln X: p = 0.703
+
+D6  Conditional simulation
+  [PASS] D6 data honoured (normal): 36 data, max |sim - obs| = 3.9e-14
+  [PASS] D6 data honoured (lognormal): 36 data, max |sim - obs| = 3.9e-14
+  [PASS] D6 FFT kriging = dense kriging (nugget 0.2): max|mean diff| = 1.2e-15, max|var diff| = 3.3e-16
+  [PASS] D6 snx: single datum: max|var - (1-rho^2)| = 0.0e+00; full borehole: max|var - (1-rho_x^2)| = 3.3e-16
+  [PASS] D6 csx: single datum: max|var - (1-rho^2)| = 0.0e+00; full borehole: max|var - (1-rho_x^2)| = 4.4e-16
+  [PASS] D6 smk: single datum: max|var - (1-rho^2)| = 0.0e+00; full borehole: max|var - (1-rho_x^2)| = 4.4e-16
+  [PASS] D6 sqx: single datum: max|var - (1-rho^2)| = 0.0e+00; full borehole: max|var - (1-rho_x^2)| = 3.3e-16
+  [PASS] D6 bin: single datum: max|var - (1-rho^2)| = 0.0e+00; full borehole: max|var - (1-rho_x^2)| = 2.2e-16
+  [PASS] D6 exponential: single datum: max|var - (1-rho^2)| = 0.0e+00
+  [PASS] D6 gaussian: single datum: max|var - (1-rho^2)| = 0.0e+00
+  [PASS] D6 matern: single datum: max|var - (1-rho^2)| = 0.0e+00
+  [PASS] D6 spherical: single datum: max|var - (1-rho^2)| = 0.0e+00
+  [PASS] D6 cauchy: single datum: max|var - (1-rho^2)| = 0.0e+00
+  [PASS] D6 ensemble variance vs 1 - rho_x(d)^2: 39 offsets, max|z| = 2.09, variance at borehole 5.5e-31 (2000 realisations)
+
+T  2D generation time (single thread, best of 3)
+| grid (nx, nz) | nodes | embedding | set-up (s) | per realisation (s) |
+|---|---|---|---|---|
+| (128, 32) | 4,096 | (256, 63) | 0.001 | 4.91e-04 |
+| (256, 64) | 16,384 | (512, 126) | 0.006 | 2.46e-03 |
+| (512, 128) | 65,536 | (1024, 256) | 0.013 | 7.93e-03 |
+| (1024, 256) | 262,144 | (2048, 512) | 0.061 | 3.19e-02 |
+| (2048, 512) | 1,048,576 | (4096, 1024) | 0.210 | 1.42e-01 |
+Fitted scaling (N >= 6.5e4): per realisation ~ N^1.04
+
+Demo  conditional 2D cross-section (synthetic data)
+  wrote data\example_boreholes_2d.csv (93 rows, synthetic)
+  RMSE prior mean 6.39 kPa, conditional mean 5.35 kPa; truth inside 90% band at 90.3% of nodes
+
+SUMMARY: 50/50 checks passed (80s)
