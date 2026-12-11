@@ -1,0 +1,63 @@
+rf3d verification  (numpy 2.4.3, python 3.13.15)
+
+B1  Deterministic circulant-embedding exactness
+  [PASS] B1 SeparableMarkov theta=(4,4,1): max|C_CE-C|=2.22e-16, embedding=(63, 63, 30), padding iters=0
+  [PASS] B1 Exponential l=(3,3,1): max|C_CE-C|=3.33e-16, embedding=(96, 96, 72), padding iters=2
+  [PASS] B1 Matern nu=1.5 l=2: max|C_CE-C|=3.33e-16, embedding=(96, 96, 162), padding iters=4
+  [PASS] B1 Gaussian l=1: max|C_CE-C|=2.22e-16, embedding=(96, 96, 48), padding iters=1
+  [PASS] B1 Gaussian l=3 minimal embedding is indefinite: min eig ratio=-9.10e-09, clipped err=6.34e-08
+  [PASS] B1 Gaussian l=3 after automatic padding is exact: embedding=(72, 72, 72), iters=1, max|C_CE-C|=1.11e-15
+
+B2  Ensemble covariance vs analytical (2000 realisations each)
+  [PASS] B2 SeparableMarkov theta=(4,4,1): 44 lags, max|z|=3.06, rms z=1.33, var est=1.9987 (target 2.0) [8.2s]
+  [PASS] B2 Exponential l=(2,1.5,0.5): 44 lags, max|z|=1.59, rms z=0.88, var est=0.9986 (target 1.0) [8.3s]
+  [PASS] B2 Matern nu=1.5 l=1: 44 lags, max|z|=1.85, rms z=1.00, var est=0.9971 (target 1.0) [11.7s]
+  [PASS] B2 Gaussian l=1: 44 lags, max|z|=1.69, rms z=0.69, var est=1.0007 (target 1.0) [20.3s]
+  [PASS] B2 real/imag fields from one FFT are uncorrelated: corr=+0.0058, z=+0.26
+
+B3  Circulant embedding vs Cholesky reference (20000 realisations)
+  [PASS] B3 CE empirical cov matrix vs exact: 46656 entries, max|err|=0.0361, max|z|=4.79, rms z=0.98
+  [PASS] B3 Cholesky empirical cov matrix vs exact: 46656 entries, max|err|=0.0289, max|z|=4.08, rms z=1.05
+  [PASS] B3 CE vs Cholesky two-sample: max|C_CE - C_Chol|=0.0454, max|z|=4.26
+
+B4  Closed-form variance function, separable 3D Markov (600 realisations)
+  simulation time 47.8s
+  T/theta= 0.125  sim=0.99976+-0.00089  discrete=1.00000  closed form=0.78282  z=-0.27  (sim-closed)/closed=+27.71%
+  T/theta= 0.250  sim=0.70328+-0.00085  discrete=0.70355  closed form=0.61900  z=-0.31  (sim-closed)/closed=+13.61%
+  T/theta= 0.500  sim=0.42617+-0.00077  discrete=0.42650  closed form=0.39830  z=-0.42  (sim-closed)/closed=+7.00%
+  T/theta= 1.000  sim=0.19013+-0.00059  discrete=0.19022  closed form=0.18293  z=-0.16  (sim-closed)/closed=+3.94%
+  T/theta= 2.000  sim=0.05455+-0.00041  discrete=0.05510  closed form=0.05371  z=-1.34  (sim-closed)/closed=+1.58%
+  T/theta= 4.000  sim=0.01079+-0.00023  discrete=0.01068  closed form=0.01047  z=+0.48  (sim-closed)/closed=+3.06%
+  T/theta= 8.000  sim=0.00163+-0.00009  discrete=0.00164  closed form=0.00161  z=-0.10  (sim-closed)/closed=+1.20%
+  [PASS] B4a 3D local-average variance vs exact discrete theory: all |z| < 4.5
+  B4b discrete -> continuous convergence at T = theta (3D):
+    dx = theta/8     rel. diff = +3.988%
+    dx = theta/16    rel. diff = +0.988%
+    dx = theta/32    rel. diff = +0.247%
+    dx = theta/64    rel. diff = +0.062%
+    dx = theta/128   rel. diff = +0.015%
+    dx = theta/256   rel. diff = +0.004%
+    dx = theta/512   rel. diff = +0.001%
+  [PASS] B4b discrete variance function converges to the closed form: rel. diff +0.001% at dx=theta/512, observed order 2.00
+  B4c 1D Markov, dx = theta/64, 4000 realisations:
+    T/theta= 0.125  sim=0.92026+-0.00389  closed form=0.92163  rel=-0.15%  (tol 2.03%)
+    T/theta= 0.250  sim=0.85005+-0.00386  closed form=0.85225  rel=-0.26%  (tol 2.10%)
+    T/theta= 0.500  sim=0.73358+-0.00373  closed form=0.73576  rel=-0.30%  (tol 2.32%)
+    T/theta= 1.000  sim=0.56616+-0.00347  closed form=0.56767  rel=-0.27%  (tol 2.77%)
+    T/theta= 2.000  sim=0.37683+-0.00307  closed form=0.37729  rel=-0.12%  (tol 3.68%)
+    T/theta= 4.000  sim=0.21961+-0.00244  closed form=0.21876  rel=+0.39%  (tol 5.03%)
+    T/theta= 8.000  sim=0.11577+-0.00187  closed form=0.11719  rel=-1.21%  (tol 7.18%)
+    T/theta=16.000  sim=0.05984+-0.00135  closed form=0.06055  rel=-1.17%  (tol 10.05%)
+  [PASS] B4c 1D simulated variance function vs closed form: within 4.5 SE + quadrature error at every T
+
+B5  Lognormal marginal (4000 independent realisations)
+  [PASS] B5 lognormal mean: sample=19.921, target=20.0, z=-0.83
+  [PASS] B5 lognormal std: sample=6.061, target=6.000, rel=+1.02%
+  [PASS] B5 lognormal skewness: sample=0.936, target=0.927
+  [PASS] B5 KS test ln X ~ N(mu_ln, s_ln): D=0.0112, p=0.696
+
+B6  Matern model limits
+  [PASS] B6 Matern nu=0.5 == Exponential: max diff=2.22e-16
+  [PASS] B6 Matern nu=60 ~ Gaussian(l*sqrt2): max diff=3.83e-03
+
+SUMMARY: 23/23 checks passed (192s)

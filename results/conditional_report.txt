@@ -1,0 +1,41 @@
+Conditional simulation verification
+
+C1  Data are honoured exactly (nugget = 0)
+  [PASS] C1 normal: 30 data, max |sim - obs| over 20 realisations = 2.0e-14
+  [PASS] C1 lognormal: 30 data, max |sim - obs| over 20 realisations = 2.5e-14
+
+C2  FFT kriging vs dense simple kriging
+  [PASS] C2 exponential: max|mean diff| = 7.8e-16, max|variance diff| = 2.2e-16
+  [PASS] C2 sqx + nugget 0.1: max|mean diff| = 1.8e-15, max|variance diff| = 3.3e-16
+  [PASS] C2 matern + nugget 0.3: max|mean diff| = 8.9e-16, max|variance diff| = 3.3e-16
+
+C3  Ensemble vs exact posterior mean & covariance (10000 realisations)
+  [PASS] C3 snx, exact data mean: 374 nodes, max|z| = 3.80, rms z = 1.00
+  [PASS] C3 snx, exact data covariance: 139876 entries, max|z| = 4.54, rms z = 1.02; data-node sd max 9.4e-16
+  [PASS] C3 matern, nugget 0.2 mean: 384 nodes, max|z| = 2.99, rms z = 0.97
+  [PASS] C3 matern, nugget 0.2 covariance: 147456 entries, max|z| = 4.88, rms z = 1.17; data-node sd max 0.0e+00
+
+C4  Analytical conditional variance
+  [PASS] C4 snx: single datum: max|var - (1 - rho^2)| = 0.0e+00; full borehole: max|var - (1-(rho_x rho_y)^2)| = 1.1e-16
+  [PASS] C4 csx: single datum: max|var - (1 - rho^2)| = 0.0e+00; full borehole: max|var - (1-(rho_x rho_y)^2)| = 3.3e-16
+  [PASS] C4 smk: single datum: max|var - (1 - rho^2)| = 0.0e+00; full borehole: max|var - (1-(rho_x rho_y)^2)| = 2.2e-16
+  [PASS] C4 sqx: single datum: max|var - (1 - rho^2)| = 0.0e+00; full borehole: max|var - (1-(rho_x rho_y)^2)| = 3.3e-16
+  [PASS] C4 bin: single datum: max|var - (1 - rho^2)| = 0.0e+00; full borehole: max|var - (1-(rho_x rho_y)^2)| = 2.2e-16
+  [PASS] C4 exponential: single datum: max|var - (1 - rho^2)| = 0.0e+00
+  [PASS] C4 gaussian: single datum: max|var - (1 - rho^2)| = 0.0e+00
+  [PASS] C4 matern: single datum: max|var - (1 - rho^2)| = 0.0e+00
+  [PASS] C4 spherical: single datum: max|var - (1 - rho^2)| = 0.0e+00
+  [PASS] C4 cauchy: single datum: max|var - (1 - rho^2)| = 0.0e+00
+  [PASS] C4 snx ensemble variance vs distance from borehole: 24 offsets, max|z| = 2.38, variance at borehole 2.3e-31 (2000 realisations)
+  [PASS] C4 csx ensemble variance vs distance from borehole: 24 offsets, max|z| = 1.63, variance at borehole 1.5e-30 (2000 realisations)
+
+C5  Lognormal conditional moments (2000 realisations)
+    node (5, 4, 6): sim mean  21.576 vs exact  21.601   sim std  3.430 vs exact  3.397
+    node (8, 8, 3): sim mean  21.159 vs exact  21.183   sim std  6.036 vs exact  6.116
+    node (12, 12, 6): sim mean  20.158 vs exact  20.052   sim std  6.097 vs exact  5.888
+    node (18, 16, 7): sim mean  19.511 vs exact  19.409   sim std  3.247 vs exact  3.253
+    node (23, 23, 11): sim mean  19.712 vs exact  19.688   sim std  5.918 vs exact  5.877
+  [PASS] C5 lognormal conditional mean: max|z| = 1.41
+  [PASS] C5 lognormal conditional variance: max|z| = 1.63
+
+SUMMARY: 23/23 checks passed (48s)
